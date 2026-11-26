@@ -34,10 +34,15 @@ function outputPath(): string {
   return join(dir, "entry.txt");
 }
 
+function verifyWritten(target: string, expected: string): void {
+  const actual = readFileSync(target, "utf8");
+  if (actual !== expected) {
+    throw new Error("Read-back mismatch: entry.txt is not the intended text");
+  }
+}
+
 const size = assertSingleLine(APOLOGY);
 const target = outputPath();
 writeFileSync(target, APOLOGY, "utf8");
-if (readFileSync(target, "utf8") !== APOLOGY) {
-  throw new Error("Read-back mismatch: entry.txt is not the intended text");
-}
+verifyWritten(target, APOLOGY);
 console.log(`entry.txt written (${size} chars) -> ${target}`);
